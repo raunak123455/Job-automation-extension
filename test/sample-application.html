@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application - Sample Form</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        max-width: 720px;
+        margin: 32px auto;
+        color: #12312e;
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+      }
+      input,
+      textarea,
+      select {
+        padding: 8px;
+        font: inherit;
+      }
+      .note {
+        color: #5b716e;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Job Application</h1>
+    <p class="note">
+      Sample application form for the Job Autofill extension. Fill a few fields, save them, reload,
+      then click Fill.
+    </p>
+
+    <form id="application-form">
+      <label>
+        First name
+        <input id="first-name" name="first_name" autocomplete="given-name" />
+      </label>
+
+      <label>
+        Given name
+        <input id="given-name" name="given_name" />
+      </label>
+
+      <label>
+        Last name
+        <input id="last-name" name="last_name" autocomplete="family-name" />
+      </label>
+
+      <label>
+        Email address
+        <input id="email" name="email" type="email" />
+      </label>
+
+      <label>
+        Mobile number
+        <input id="phone" name="mobile" type="tel" />
+      </label>
+
+      <label>
+        LinkedIn profile
+        <input id="linkedin" name="linkedin" />
+      </label>
+
+      <label>
+        Current location
+        <input id="location" name="location" value="Already filled city" />
+      </label>
+
+      <label>
+        Why do you want this role?
+        <textarea id="why-role" name="why_role" rows="4"></textarea>
+      </label>
+
+      <label>
+        Notice period
+        <select id="notice" name="notice_period">
+          <option value="">Select</option>
+          <option>Immediate</option>
+          <option>15 days</option>
+          <option>30 days</option>
+          <option>60 days</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Willing to relocate?</legend>
+        <label><input type="radio" name="relocate" value="yes" /> Yes</label>
+        <label><input type="radio" name="relocate" value="no" /> No</label>
+      </fieldset>
+
+      <label>
+        Password
+        <input id="password" name="password" type="password" />
+      </label>
+
+      <label>
+        One-time password
+        <input id="otp" name="otp" />
+      </label>
+
+      <button type="button">Do not submit automatically</button>
+    </form>
+  </body>
+</html>

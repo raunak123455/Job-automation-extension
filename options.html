@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Autofill knowledge base</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/icon48.png" alt="" width="36" height="36" />
+        <div>
+          <h1>Knowledge base</h1>
+          <p>Your CV profile and learned application answers stay in this browser.</p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Upload CV</h2>
+        <p class="hint">Upload a PDF resume. Review the extracted fields, then save them to your profile.</p>
+        <input id="cv-file" type="file" accept="application/pdf" />
+        <p id="cv-status" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>Profile</h2>
+        <form id="profile-form" class="grid">
+          <label>First name <input name="firstName" /></label>
+          <label>Last name <input name="lastName" /></label>
+          <label>Full name <input name="fullName" /></label>
+          <label>Email <input name="email" type="email" /></label>
+          <label>Phone <input name="phone" /></label>
+          <label>Location <input name="location" /></label>
+          <label>LinkedIn <input name="linkedin" /></label>
+          <label>GitHub <input name="github" /></label>
+          <label>Portfolio <input name="portfolio" /></label>
+          <label class="wide">Summary <textarea name="summary" rows="4"></textarea></label>
+          <label class="wide">Skills <textarea name="skills" rows="3"></textarea></label>
+          <label class="wide">Experience <textarea name="experience" rows="5"></textarea></label>
+          <label class="wide">Education <textarea name="education" rows="3"></textarea></label>
+          <div class="wide actions">
+            <button type="submit">Save profile</button>
+          </div>
+        </form>
+        <p id="profile-status" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>Learned fields</h2>
+        <p class="hint">These answers were remembered from job applications. Edit or delete any of them.</p>
+        <div id="learned-list"></div>
+      </section>
+
+      <section>
+        <h2>Import / export</h2>
+        <div class="actions">
+          <button id="export-btn" type="button">Export JSON</button>
+          <label class="file-btn">
+            Import JSON
+            <input id="import-file" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+        <p id="io-status" class="hint"></p>
+      </section>
+    </main>
+
+    <script src="vendor/pdf.min.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="lib/field-detect.js"></script>
+    <script src="lib/cv-parse.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
